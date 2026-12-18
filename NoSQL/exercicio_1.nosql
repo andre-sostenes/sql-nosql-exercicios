@@ -1,0 +1,32 @@
+// Exercício 1 (NoSQL - MongoDB shell)
+// Banco: books.json (coleção books)
+// Observação: nas buscas abaixo, apenas os campos necessários são projetados.
+
+// 1) Quantos livros não estão com o status publicado e têm pageCount menor que 300
+//    No dataset, o status de publicado é "PUBLISH"; "MEAP" é o status de pré-publicação.
+db.books.countDocuments({
+  status: { $ne: "PUBLISH" },
+  pageCount: { $lt: 300 }
+});
+
+// 2) Livros que contêm as palavras MongoDB e SQL Server no título
+db.books.find(
+  { $and: [
+      { title: { $regex: /MongoDB/i } },
+      { title: { $regex: /SQL Server/i } }
+    ] },
+  { title: 1, isbn: 1, _id: 0 }
+);
+
+// 3) Busca com expressão regular onde o ISBN começa com 18
+db.books.find(
+  { isbn: { $regex: /^18/ } },
+  { title: 1, isbn: 1, _id: 0 }
+);
+
+// 4) Usando expressão regular, livros que contêm JAVA ou Mobile na descrição (LongDescription),
+//    independente de maiúsculas ou minúsculas.
+db.books.find(
+  { longDescription: { $regex: /JAVA|Mobile/i } },
+  { title: 1, longDescription: 1, _id: 0 }
+);

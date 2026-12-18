@@ -1,0 +1,26 @@
+// Exercício 2 (NoSQL - MongoDB shell)
+// Mesmas buscas do Exercício 1, retornando apenas o número de resultados com countDocuments.
+
+// 1) Quantos livros não estão com o status publicado e têm pageCount menor que 300
+db.books.countDocuments({
+  status: { $ne: "PUBLISH" },
+  pageCount: { $lt: 300 }
+});
+
+// 2) Quantidade de livros que contêm MongoDB e SQL Server no título
+db.books.countDocuments({
+  $and: [
+    { title: { $regex: /MongoDB/i } },
+    { title: { $regex: /SQL Server/i } }
+  ]
+});
+
+// 3) Quantidade de livros cujo ISBN começa com 18
+db.books.countDocuments({
+  isbn: { $regex: /^18/ }
+});
+
+// 4) Quantidade de livros que contêm JAVA ou Mobile na descrição (LongDescription)
+db.books.countDocuments({
+  longDescription: { $regex: /JAVA|Mobile/i }
+});
